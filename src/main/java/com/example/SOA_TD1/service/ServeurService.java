@@ -41,5 +41,14 @@ public Serveur arreterServeur(Long id){
     serveur.setStatus(false);
     return repo.save(serveur);
 }
+// delete
 
+public void deleteServeur(Long id){
+    Serveur serveur=repo.findById(id).orElseThrow();
+    if (serveur.getStatus()) {
+        throw new IllegalStateException("Cannot delete a running server");
+        
+    }
+    repo.deleteById(id);
+}
 }
