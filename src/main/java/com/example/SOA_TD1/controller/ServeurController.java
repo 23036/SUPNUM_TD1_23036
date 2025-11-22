@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.example.SOA_TD1.model.Serveur;
 import java.util.List;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
-@RequestMapping("api/serveurs")
+@RequestMapping("/api/serveurs")
 
 public class ServeurController  {
     private final ServeurService serveurService;;
@@ -24,7 +25,7 @@ public class ServeurController  {
         this.serveurService = serveurService;
     }
     
-    @PostMapping
+    @PostMapping()
     public Serveur  createServeur(@RequestBody  Serveur serveur){
         return serveurService.createServeur(serveur);
     }
@@ -49,5 +50,9 @@ public Serveur demarrerServeur(@PathVariable Long id){
 public Serveur arreterServeur(@PathVariable Long id){
     return serveurService.arreterServeur(id);  
 }
-
+// delete 
+@DeleteMapping("/{id}")
+public void deleteServeur(@PathVariable Long id){
+    serveurService.deleteServeur(id);
+}
 }

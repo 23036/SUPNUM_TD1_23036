@@ -1,5 +1,7 @@
 package com.example.SOA_TD1.service;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.DeleteMapping;
+
 import com.example.SOA_TD1.dao.ServeurRepository;
 import com.example.SOA_TD1.model.Serveur;
 import java.util.List;
@@ -10,6 +12,7 @@ public class ServeurService{
     public ServeurService(ServeurRepository repo) {
         this.repo = repo;
     }
+
 
     public Serveur createServeur(Serveur serveur) {
         return repo.save(serveur);
@@ -41,5 +44,14 @@ public Serveur arreterServeur(Long id){
     serveur.setStatus(false);
     return repo.save(serveur);
 }
+// delete
 
+public void deleteServeur(Long id){
+    Serveur serveur=repo.findById(id).orElseThrow();
+    if (serveur.getStatus()) {
+        throw new IllegalStateException("Cannot delete a running server");
+        
+    }
+    repo.deleteById(id);
+}
 }
