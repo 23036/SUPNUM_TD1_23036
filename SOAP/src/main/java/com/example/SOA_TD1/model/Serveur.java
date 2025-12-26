@@ -6,7 +6,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 @Entity
 public class Serveur {
-    @Id 
+    @Id     
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String name;
